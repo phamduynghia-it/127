@@ -1,0 +1,151 @@
+<!-- Clone by @WusThanhDieu -->
+<!doctype html>
+<html lang="en" class="dark">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>love you</title>
+        <link
+            href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="/static/css/app.css" />
+    </head>
+    <style>
+        /* Desktop giữ nguyên */
+        #open-letter-btn {
+            position: fixed;
+            left: 50%;
+            bottom: 24px;
+            transform: translate3d(-50%, 0, 0);
+            padding: 14px 28px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #ff4d6d, #ff0019);
+            color: #fff;
+            text-decoration: none;
+            box-shadow: 0 8px 24px rgba(255, 0, 25, 0.35);
+            opacity: 0;
+            pointer-events: none;
+            transition:
+                opacity 0.6s ease,
+                transform 0.6s ease;
+            z-index: 2147483647;
+        }
+
+        /* Hiện nút */
+        #open-letter-btn.show {
+            opacity: 1;
+            pointer-events: auto;
+            animation: floatUp 2.5s ease-in-out infinite;
+        }
+
+        /* 🚀 MOBILE: đưa nút lên giữa màn */
+        @media (max-width: 768px) {
+            #open-letter-btn {
+                bottom: auto;
+                top: 60vh; /* 👈 chỉnh 55–65vh tuỳ ý */
+                transform: translate3d(-50%, -50%, 0);
+                width: calc(100% - 48px);
+                text-align: center;
+                font-size: 20px;
+                padding: 16px 0;
+            }
+        }
+    </style>
+    <body class="font-sans antialiased">
+        <audio
+            id="background-music"
+            preload="auto"
+            playsinline
+            webkit-playsinline
+        >
+            <source src="/static/music/background.mp3" type="audio/mpeg" />
+            Your browser does not support the audio element.
+        </audio>
+        <!-- Open Letter Button -->
+        <a href="letter.html" id="open-letter-btn"> 💌 Mở thư </a>
+        <div
+            id="app"
+            data-page='{
+        "component": "views/home",
+        "props": {
+          "errors": {},
+          "name": "Github NguyenQuocViet",
+          "quote": {
+            "message": "",
+            "author": ""
+          },
+          "auth": {
+            "user": null
+          },
+          "ziggy": {
+            "port": null,
+            "defaults": [],
+            "routes": {
+              "home": {
+                "uri": "/",
+                "methods": ["GET", "HEAD"]
+              },
+              "show-create-form": {
+                "uri": "create-message/{id?}",
+                "methods": ["GET", "HEAD"],
+                "parameters": ["id"]
+              },
+              "create-form": {
+                "uri": "create-message",
+                "methods": ["POST"]
+              },
+              "login": {
+                "uri": "login",
+                "methods": ["GET", "HEAD"]
+              },
+              "logout": {
+                "uri": "logout",
+                "methods": ["POST"]
+              },
+              "storage.local": {
+                "uri": "storage/{path}",
+                "methods": ["GET", "HEAD"],
+                "wheres": {
+                  "path": ".*"
+                },
+                "parameters": ["path"]
+              }
+            },
+            "location": ""
+          },
+          "message": "",
+          "client": {
+            "fontName": "Mali",
+            "color": "#ff0019",
+            "messages": [
+        " Happy birthday chồng yêu❤️",
+"Yêu anh❤️" ,
+"mãi yêu anh❤️"
+            ],
+            "music": "//https://files.catbox.moe/d06oeq.mp3"
+          },
+          "clientId": "/"
+        },
+        "url": "/",
+        "version": "",
+        "clearHistory": false,
+        "encryptHistory": false
+      }
+      '
+        ></div>
+        <script type="module" src="/static/js/app.js"></script>
+        <script type="module" src="/static/js/home.js"></script>
+        <script type="module" src="/static/js/audio.js"></script>
+        <script>
+            window.addEventListener("load", () => {
+                setTimeout(() => {
+                    const btn = document.getElementById("open-letter-btn");
+                    if (btn) btn.classList.add("show");
+                }, 5000); // 20 giây
+            });
+        </script>
+    </body>
+</html>
